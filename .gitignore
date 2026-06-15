@@ -1,0 +1,14 @@
+# OS / editor cruft
+.DS_Store
+
+# Local preview artifacts (not part of the site)
+_preview_hero.png
+
+# Claude Code local config
+.claude/
+
+# Dependencies / build output (in case any tooling runs here)
+node_modules/
+
+# Vercel local project linkage
+.vercel
