@@ -1,6 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <g fill="#8a857c">
-    <path d="M10 78 L10 22 L24 22 L40 46 L56 22 L70 22 L70 78 L57 78 L57 46 L44 64 L36 64 L23 46 L23 78 Z"/>
-    <path d="M56 22 L69 22 L78 48 L87 22 L100 22 L84 64 L72 64 Z"/>
+  <style>
+    .s { stroke: #111 }
+    .b { fill: #d99a00 }
+    @media (prefers-color-scheme: dark) {
+      .s { stroke: #f4f1ea }
+      .b { fill: #f0c75e }
+    }
+  </style>
+  <path class="s" d="M17.8 46.7L50 8L86.9 57.7" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(9 50 67)">
+    <rect class="b" x="3" y="48" width="94" height="38" rx="6"/>
+    <path fill="#111" d="M18 86L34 48H50L34 86ZM50 86L66 48H82L66 86Z"/>
   </g>
 </svg>
