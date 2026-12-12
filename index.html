@@ -119,6 +119,7 @@
         cursor: grabbing;
       }
       .sign b {
+        text-align: center;
         padding: 0.62em 0.6em 0.66em;
       }
       .sign::before,
@@ -240,6 +241,280 @@
       }
       .note .say.swap .other {
         opacity: 1;
+      }
+      /* ---------- the letter: a page of its own, opening from the address ---------- */
+      .letter {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        background: var(--sign); /* the yellow edge that runs ahead of the page */
+        color: var(--cream);
+        text-align: left;
+      }
+      .letter::backdrop {
+        background: none;
+      }
+      .sheet {
+        display: grid;
+        height: 100%;
+        padding: clamp(1.25rem, 4vh, 3rem) 1.25rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-y pinch-zoom;
+        background: #000;
+      }
+      .letter form {
+        position: relative;
+        display: grid;
+        gap: 1.125rem;
+        width: min(100%, 34rem);
+        margin: auto;
+      }
+      .letter h2 {
+        padding-right: 3.5rem;
+        font-size: clamp(2.25rem, 10vw, 3.5rem);
+        line-height: 1.1;
+        letter-spacing: -0.045em;
+        outline: 0;
+      }
+      .letter .shut {
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 0;
+        border-radius: 50%;
+        background: rgb(244 241 234 / 0.09);
+        color: var(--cream);
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .letter .shut:hover {
+        background: var(--sign);
+        color: #000;
+      }
+      .shut svg {
+        width: 0.875rem;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+      }
+      .letter fieldset {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-width: 0;
+        padding: 0.25rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: rgb(244 241 234 / 0.09);
+      }
+      .letter legend,
+      .unseen {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .who {
+        position: relative;
+        text-align: center;
+      }
+      .who input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+      .who span {
+        display: block;
+        padding: 0.55rem;
+        border-radius: 0.3rem;
+        color: var(--quiet);
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .who input:checked + span {
+        background: var(--cream);
+        color: #000;
+      }
+      .names {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+        gap: 1.125rem;
+      }
+      .letter [hidden] {
+        display: none;
+      }
+      .field label {
+        display: block;
+        margin-bottom: 0.4rem;
+      }
+      .field small {
+        color: var(--quiet);
+        font-size: 0.9375rem;
+      }
+      .field :is(input, textarea) {
+        display: block;
+        width: 100%;
+        padding: 0.7rem 0.85rem;
+        border: 1px solid rgb(244 241 234 / 0.3);
+        border-radius: 0.5rem;
+        outline: 0;
+        background: rgb(244 241 234 / 0.06);
+        color: var(--cream);
+        caret-color: var(--sign);
+        font: inherit; /* never under 16px: iPhones would zoom in */
+        letter-spacing: inherit;
+        appearance: none;
+        transition: border-color 0.2s;
+      }
+      .field textarea {
+        min-height: 5rem;
+        height: clamp(6rem, 19vh, 10rem);
+        resize: none;
+      }
+      .field :is(input, textarea):focus {
+        border-color: var(--sign);
+        box-shadow: 0 0 0 1px var(--sign);
+      }
+      .field [aria-invalid='true'] {
+        border-color: #ff8f7a;
+      }
+      .field .wrong {
+        margin-top: 0.35rem;
+        color: #ff8f7a;
+        font-size: 0.9375rem;
+      }
+      .field .wrong:empty {
+        display: none;
+      }
+      .letter .send {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        background: var(--sign);
+        color: #000;
+        font: inherit;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        cursor: pointer;
+      }
+      .send span {
+        flex: 1;
+        padding: 0.75rem;
+      }
+      .send::before,
+      .send::after {
+        content: '';
+        width: 1.6rem;
+        background: repeating-linear-gradient(-45deg, #000 0 0.3rem, var(--sign) 0.3rem 0.6rem);
+        transition: width 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+      }
+      .send::after {
+        background: repeating-linear-gradient(45deg, #000 0 0.3rem, var(--sign) 0.3rem 0.6rem);
+      }
+      .send:is(:hover, [aria-disabled='true'])::before,
+      .send:is(:hover, [aria-disabled='true'])::after {
+        width: 3.6rem;
+      }
+      .letter button:focus-visible,
+      .who input:focus-visible + span {
+        outline: 2px solid var(--sign);
+        outline-offset: 3px;
+      }
+      .letter .plain {
+        color: var(--quiet);
+        text-align: center;
+      }
+      .plain a {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.25em;
+      }
+      /* Sent: the button becomes the sign, says so, and goes back to hang under the name. */
+      @property --edge {
+        syntax: '<length>';
+        inherits: true;
+        initial-value: 0px;
+      }
+      .letter .flying {
+        position: fixed;
+        z-index: 2;
+        align-items: stretch;
+        margin: 0;
+        cursor: default;
+      }
+      .flying::before,
+      .flying::after {
+        flex: none;
+        width: var(--edge);
+      }
+      .flying b {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding: 0;
+      }
+      .thanks {
+        position: fixed;
+        left: 1.25rem;
+        right: 1.25rem;
+        text-align: center;
+        font-size: 1.125rem;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+      .thanks span {
+        display: block;
+        color: var(--quiet);
+      }
+      .star {
+        position: fixed;
+        z-index: 1;
+        width: 1.25rem;
+        margin: -0.625rem;
+        fill: var(--sign);
+      }
+      /* While it waits, the stripes on the button run. */
+      @media (prefers-reduced-motion: no-preference) {
+        .send[aria-disabled='true']::before,
+        .send[aria-disabled='true']::after {
+          background-size: 0.8485rem 100%;
+          animation: run 0.5s linear infinite;
+        }
+      }
+      @keyframes run {
+        to {
+          background-position-x: 0.8485rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .letter * ,
+        .letter *::before,
+        .letter *::after {
+          transition: none !important;
+        }
       }
       /* ---------- the opening: first the drawing, then the building ---------- */
       .intro :is(h1, .role, .sign, .note, nav, .strings, .mark) {
@@ -407,7 +682,7 @@
       <p class="sign"><b>Site under construction</b></p>
       <p class="note">
         <span>Good things are being made here.</span>
-        <span class="say"><span class="mail">Until then, say <a href="mailto:hello@bymartin.dev?subject=Hello%20Martin&amp;body=Hi%20Martin%2C%0A%0A">hello@bymartin.dev</a></span><span class="other" aria-hidden="true"></span></span>
+        <span class="say"><span class="mail">Until then, say <a href="mailto:hello@bymartin.dev?subject=Hi%20Martin">hello@bymartin.dev</a></span><span class="other" aria-hidden="true"></span></span>
       </p>
       <nav aria-label="Links">
         <a href="https://www.linkedin.com/in/martin-vasilovski-385932349/" target="_blank" rel="noopener" aria-label="LinkedIn" data-say="find me on">
@@ -424,6 +699,46 @@
         </a>
       </nav>
     </main>
+    <span class="unseen" role="status" id="told"></span>
+
+    <dialog class="letter" aria-labelledby="letter-title">
+      <div class="sheet">
+        <form novalidate>
+          <h2 id="letter-title" tabindex="-1">Write to me</h2>
+          <button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" /></svg></button>
+          <fieldset>
+            <legend>I’m writing as</legend>
+            <label class="who"><input type="radio" name="who" value="person" checked /><span>As a person</span></label>
+            <label class="who"><input type="radio" name="who" value="company" /><span>As a company</span></label>
+          </fieldset>
+          <div class="names">
+            <div class="field" id="for-company" hidden>
+              <label for="company">Company name</label>
+              <input id="company" autocomplete="organization" maxlength="80" aria-describedby="company-wrong" />
+              <p class="wrong" id="company-wrong"></p>
+            </div>
+            <div class="field">
+              <label for="name">Your name <small id="optional" hidden>(optional)</small></label>
+              <input id="name" autocomplete="name" maxlength="80" aria-describedby="name-wrong" />
+              <p class="wrong" id="name-wrong"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input id="email" type="email" autocomplete="email" maxlength="200" aria-describedby="email-wrong" />
+            <p class="wrong" id="email-wrong"></p>
+          </div>
+          <div class="field">
+            <label for="message">Your message</label>
+            <textarea id="message" maxlength="5000" aria-describedby="message-wrong"></textarea>
+            <p class="wrong" id="message-wrong"></p>
+          </div>
+          <div hidden><input id="website" name="website" tabindex="-1" autocomplete="off" aria-label="Leave this empty" /></div>
+          <button class="send"><span>Send</span></button>
+          <p class="plain" role="status"></p>
+        </form>
+      </div>
+    </dialog>
 
     <script>
       // The sign is a real object on two strings: it sways, now and then a string slips,
@@ -1036,11 +1351,9 @@
       // The links: the sentence above them changes to the one you point at.
       const say = document.querySelector('.say');
       const other = say.querySelector('.other');
-      let copied; // the timer that brings the address back
       const navLinks = document.querySelectorAll('nav a');
       navLinks.forEach(a => {
         const on = () => {
-          clearTimeout(copied);
           other.innerHTML = `Until then, ${a.dataset.say} <b>${a.getAttribute('aria-label')}</b>`;
           say.classList.add('swap');
         };
@@ -1051,27 +1364,264 @@
         a.addEventListener('blur', off);
       });
 
-      // The address: with a mouse, a click copies it and opens Gmail with the message started.
-      // On a phone it opens the mail app, started the same way.
-      const mail = document.querySelector('.mail a');
-      const GMAIL = 'https://mail.google.com/mail/?view=cm&fs=1&to=hello%40bymartin.dev&su=Hello%20Martin&body=Hi%20Martin%2C%0A%0A';
-      mail.addEventListener('click', e => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-        e.preventDefault();
-        if (say.classList.contains('swap')) return;
-        const show = text => (other.innerHTML = `${text} <b>Opening Gmail…</b>`);
-        show('');
-        navigator.clipboard?.writeText(mail.textContent).then(() => show('Copied.'), () => {});
-        say.classList.add('swap');
-        setTimeout(() => {
-          const tab = open(GMAIL, '_blank');
-          if (tab) tab.opener = null;
-          else location.href = mail.href; // new tabs are blocked: use the mail app
-        }, 700);
-        clearTimeout(copied);
-        copied = setTimeout(() => say.classList.remove('swap'), 1600);
-      });
+      // The address opens the letter: a page of its own that grows from where it was pressed.
+      {
+        const mail = document.querySelector('.mail a');
+        const letter = document.querySelector('.letter');
+        const sheet = letter.querySelector('.sheet');
+        const form = letter.querySelector('form');
+        const button = form.querySelector('.send');
+        const plain = form.querySelector('.plain');
+        const $ = id => document.getElementById(id);
+        const mouse = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const isCompany = () => form.elements.who.value === 'company';
+        let from = [0, 0];
+        let moving = false;
+        let sending = false;
+
+        // api/send.mjs turns it into an email. Anything but a clear yes counts as not sent.
+        const send = async () => {
+          const value = id => $(id).value.trim();
+          const reply = await fetch('/api/send', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              name: value('name'),
+              company: isCompany() ? value('company') : '',
+              email: value('email'),
+              message: value('message'),
+              website: $('website').value
+            }),
+            signal: AbortSignal.timeout(15000)
+          });
+          if (!reply.ok || !(await reply.json()).ok) throw new Error('Not sent');
+        };
+
+        // A yellow circle opens first, the page right behind it. Closing runs the other way.
+        const reveal = async opening => {
+          if (still) return;
+          const far = Math.hypot(Math.max(from[0], innerWidth - from[0]), Math.max(from[1], innerHeight - from[1])) + 2;
+          const circle = r => `circle(${r}px at ${from[0]}px ${from[1]}px)`;
+          const run = (el, delay) =>
+            el.animate(
+              { clipPath: opening ? [circle(0), circle(far)] : [circle(far), circle(0)] },
+              { duration: opening ? 620 : 420, delay, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'both' }
+            );
+          const both = [run(letter, opening ? 0 : 90), run(sheet, opening ? 110 : 0)];
+          if (opening)
+            [...form.children].forEach((el, i) =>
+              el.animate({ opacity: [0, 1], translate: ['0 18px', '0 0'] }, { duration: 420, delay: 330 + i * 45, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'backwards' })
+            );
+          await Promise.all(both.map(a => a.finished));
+          return () => both.forEach(a => a.cancel());
+        };
+        const open = async () => {
+          if (moving || letter.open) return;
+          moving = true;
+          const b = mail.getBoundingClientRect();
+          from = [b.left + b.width / 2, b.top + b.height / 2];
+          letter.showModal();
+          sheet.scrollTop = 0;
+          (mouse() ? $(isCompany() ? 'company' : 'name') : $('letter-title')).focus({ preventScroll: true }); // on a phone the keyboard waits
+          (await reveal(true))?.();
+          moving = false;
+        };
+        const shut = async () => {
+          if (moving || !letter.open) return;
+          moving = true;
+          const clear = await reveal(false);
+          letter.close();
+          clear?.();
+          moving = false;
+        };
+        mail.addEventListener('click', e => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          open();
+        });
+        form.querySelector('.shut').addEventListener('click', shut);
+        letter.addEventListener('cancel', e => {
+          e.preventDefault();
+          shut();
+        });
+
+        // Person or company
+        const wrong = (id, text = '') => {
+          $(`${id}-wrong`).textContent = text;
+          text ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid');
+        };
+        const who = () => {
+          $('for-company').hidden = $('optional').hidden = !isCompany();
+          wrong('name');
+          wrong('company');
+        };
+        form.querySelectorAll('[name=who]').forEach(r => r.addEventListener('change', who));
+        who(); // the browser may remember the last choice
+        form.querySelectorAll('.field :is(input, textarea)').forEach(f => f.addEventListener('input', () => wrong(f.id)));
+
+        // Other ways, under the button
+        const own = text => {
+          const value = id => $(id).value.trim();
+          const people = isCompany() ? [value('name'), value('company')].filter(Boolean).join(' at ') : value('name');
+          const subject = encodeURIComponent(people ? `Hi Martin, from ${people}` : 'Hi Martin');
+          const body = encodeURIComponent(value('message'));
+          const a = document.createElement('a');
+          a.textContent = text;
+          a.href = mouse()
+            ? `https://mail.google.com/mail/?view=cm&fs=1&to=hello%40bymartin.dev&su=${subject}&body=${body}`
+            : `mailto:hello@bymartin.dev?subject=${subject}&body=${body}`;
+          if (mouse()) Object.assign(a, { target: '_blank', rel: 'noopener' });
+          return a;
+        };
+
+        // Sent. The button is the sign: it comes to the middle, says so, and flies back to hang under the name.
+        const board = sign.querySelector('b');
+        const words = board.textContent;
+        const SENT = 'Message sent';
+        const clean = () => {
+          form.reset();
+          who();
+          button.removeAttribute('aria-disabled');
+          button.firstChild.textContent = 'Send';
+        };
+        const fly = async thanks => {
+          const form0 = button.getBoundingClientRect();
+          const edge0 = getComputedStyle(button, '::before').width;
+          const size = parseFloat(getComputedStyle(sign).fontSize);
+          const w = sign.offsetWidth;
+          const h = sign.offsetHeight;
+          const big = Math.min(1.2, (innerWidth - 32) / w);
+          const at = (x, y, w, h, font, edge) => ({ left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px`, fontSize: `${font}px`, '--edge': edge });
+          const start = at(form0.left, form0.top, form0.width, form0.height, 20, edge0);
+          const middle = at((innerWidth - w * big) / 2, innerHeight * 0.44 - (h * big) / 2, w * big, h * big, size * big, `${size * big * 1.1}px`);
+
+          const flying = sign.cloneNode(true);
+          flying.removeAttribute('style');
+          flying.className = 'sign flying';
+          flying.setAttribute('aria-hidden', 'true');
+          const text = flying.querySelector('b');
+          text.removeAttribute('style');
+          text.textContent = SENT;
+          const note = document.createElement('p');
+          note.className = 'thanks';
+          note.style.top = `${innerHeight * 0.44 + (h * big) / 2 + 28}px`;
+          note.append(thanks, Object.assign(document.createElement('span'), { textContent: 'I’ll write back soon.' }));
+          const extra = [flying, note];
+          const ended = []; // animations to undo when the page is closed
+          const play = (el, frames, options) => {
+            const a = el.animate(frames, { fill: 'both', ...options });
+            ended.push(a);
+            return a.finished;
+          };
+          try {
+            letter.append(flying, note);
+            button.style.visibility = 'hidden';
+            // The fields leave from the bottom up, and the button comes to the middle.
+            const parts = [...form.children].filter(el => el !== button).reverse();
+            parts.forEach((el, i) => play(el, { opacity: [1, 0], translate: ['0 0', '0 -24px'] }, { duration: 260, delay: i * 35, easing: 'ease-in' }));
+            play(text, { opacity: [0, 1], translate: ['0 70%', '0 0'] }, { duration: 280, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+            play(note, { opacity: [0, 1], translate: ['0 14px', '0 0'] }, { duration: 420, delay: 720, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+            await play(flying, [start, middle], { duration: 720, easing: 'cubic-bezier(0.5, 0, 0.1, 1)' });
+
+            // It is stamped, and the sparks of the cursor fly off it.
+            play(flying, { scale: [1, 1.06, 1], rotate: ['0deg', '-2.5deg', '0deg'] }, { duration: 420, easing: 'ease-out' });
+            for (let i = 0; i < 10; i++) {
+              const turn = ((i + rand(0.2, 0.8)) / 10) * 2 * Math.PI;
+              const [x, y] = [Math.cos(turn), Math.sin(turn)];
+              letter.insertAdjacentHTML('beforeend', '<svg class="star" viewBox="79 40 20 20" aria-hidden="true"><path d="M89 40 L91.4 47.6 L99 50 L91.4 52.4 L89 60 L86.6 52.4 L79 50 L86.6 47.6 Z" /></svg>');
+              const star = letter.lastElementChild;
+              extra.push(star);
+              star.style.left = `${innerWidth / 2 + x * w * big * 0.46}px`;
+              star.style.top = `${innerHeight * 0.44 + y * h * big * 0.4}px`;
+              const far = rand(34, 78);
+              play(star, [{ scale: 0, translate: '0 0' }, { scale: rand(0.6, 1.2), translate: `${x * far * 0.8}px ${y * far * 0.8}px`, offset: 0.45 }, { scale: 0, translate: `${x * far}px ${y * far}px` }], {
+                duration: rand(600, 950),
+                easing: 'cubic-bezier(0.1, 0.7, 0.3, 1)'
+              });
+            }
+            await wait(1650);
+
+            // Back to the site: it comes into view while the sign flies to its strings.
+            layout(); // the real sign hangs straight, waiting
+            draw();
+            left = performance.now(); // and the cursor leaves it alone for now
+            sign.style.visibility = 'hidden';
+            const m = main.getBoundingClientRect();
+            const place = at(m.left + corner[0], m.top + corner[1], w, h, size, `${size * 1.1}px`);
+            play(note, { opacity: [1, 0] }, { duration: 200 });
+            play(sheet, { opacity: [1, 0] }, { duration: 520, delay: 160, easing: 'ease-in-out' });
+            play(letter, { backgroundColor: ['#000', 'transparent'] }, { duration: 520, delay: 160, easing: 'ease-in-out' });
+            await play(flying, [middle, place], { duration: 680, easing: 'cubic-bezier(0.6, 0, 0.3, 1)' });
+          } finally {
+            sign.style.visibility = '';
+            if (letter.open) letter.close();
+            clean();
+            extra.forEach(el => el.remove());
+            ended.forEach(a => a.cancel());
+            button.style.visibility = '';
+          }
+        };
+        // The sign changes its words like a board that turns over.
+        const turn = async text => {
+          if (!still) await board.animate({ translate: ['0 0', '0 -100%'] }, { duration: 220, easing: 'ease-in', fill: 'forwards' }).finished;
+          board.textContent = text;
+          if (still) return;
+          board.getAnimations().forEach(a => a.cancel());
+          await board.animate({ translate: ['0 100%', '0 0'] }, { duration: 320, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }).finished;
+        };
+        const celebrate = async (thanks, email) => {
+          moving = true;
+          $('told').textContent = '';
+          board.style.width = `${board.offsetWidth}px`; // the sign keeps its size
+          board.textContent = SENT;
+          try {
+            if (still) {
+              letter.close();
+              clean();
+            } else await fly(thanks);
+          } finally {
+            moving = false;
+          }
+          $('told').textContent = `Message sent. I’ll write back to ${email}.`;
+          if (!still && nails) hit(shares(...home[1]), 0.6, 2.2); // it lands with its weight on the strings
+          await wait(still ? 4000 : 1900);
+          if (board.textContent === SENT) await turn(words);
+          board.style.width = '';
+        };
+
+        form.addEventListener('submit', async e => {
+          e.preventDefault();
+          if (sending) return;
+          const empty = id => !$(id).value.trim();
+          const email = $('email').value.trim();
+          wrong('company', isCompany() && empty('company') ? 'Write your company’s name.' : '');
+          wrong('name', !isCompany() && empty('name') ? 'Write your name.' : '');
+          wrong('email', !email ? 'Write your email.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : 'This email looks incomplete.');
+          wrong('message', empty('message') ? 'Write a message.' : '');
+          const first = form.querySelector('[aria-invalid]');
+          if (first) return first.focus();
+          sending = true;
+          button.setAttribute('aria-disabled', 'true');
+          button.firstChild.textContent = 'Sending…';
+          plain.textContent = '';
+          let sent = true;
+          try {
+            await send();
+          } catch {
+            sent = false;
+          }
+          sending = false;
+          if (!sent) {
+            button.removeAttribute('aria-disabled');
+            button.firstChild.textContent = 'Try again';
+            plain.replaceChildren('It didn’t send, but your message is still here. You can also ', own('send it from your email'), '.');
+            plain.scrollIntoView({ block: 'nearest' });
+            return;
+          }
+          const person = $('name').value.trim() || $('company').value.trim();
+          await celebrate(`Thank you, ${person}.`, email);
+        });
+      }
 
       Promise.race([document.fonts.load('700 60px Geist', 'Martin'), wait(1500)]).then(begin, begin);
     </script>
