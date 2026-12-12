@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Martin Vasilovski — Under construction</title>
+    <title>Martin Vasilovski · Designer &amp; developer</title>
     <meta
       name="description"
       content="Martin Vasilovski, designer and developer in Tirana, Albania. My new site is under construction. Until then: hello@bymartin.dev"
@@ -14,10 +14,10 @@
     <meta property="og:description" content="Good things are being made here. My new site is under construction." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bymartin.dev/" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23000'/><path d='M34 22 L34 74 L46 62 L55 82 L65 77 L56 58 L73 58 Z' fill='%23fff'/><path d='M76 18 L78.4 25.6 L86 28 L78.4 30.4 L76 38 L73.6 30.4 L66 28 L73.6 25.6 Z' fill='%23f0c75e'/></svg>"
-    />
+    <link rel="icon" href="/favicon.ico?2" sizes="48x48" />
+    <link rel="icon" href="/cursor-icon.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/cursor-icon.svg" type="image/svg+xml" sizes="any" id="icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;700&display=swap" rel="stylesheet" />
@@ -26,11 +26,6 @@
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
     </script>
     <style>
-      @property --run {
-        syntax: '<length>';
-        inherits: true;
-        initial-value: 0px;
-      }
       :root {
         --cream: #f4f1ea;
         --quiet: rgb(244 241 234 / 0.66);
@@ -54,8 +49,7 @@
         overscroll-behavior: none;
         touch-action: pinch-zoom;
         display: grid;
-        grid-template-rows: 1fr auto;
-        justify-items: center;
+        place-content: center;
         padding: clamp(1rem, 4svh, 2.25rem) 1.25rem;
         background: #000;
         color: var(--cream);
@@ -115,8 +109,14 @@
         white-space: nowrap;
         user-select: none;
         -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        touch-action: none;
+        cursor: grab;
         overflow: hidden;
         will-change: transform;
+      }
+      .sign.taken {
+        cursor: grabbing;
       }
       .sign b {
         padding: 0.62em 0.6em 0.66em;
@@ -187,61 +187,80 @@
         text-decoration-thickness: 1px;
         text-underline-offset: 0.25em;
       }
-      /* ---------- the opening: a loading bar that becomes the sign ---------- */
+      /* ---------- the opening: first the drawing, then the building ---------- */
       .intro :is(h1, .role, .sign, .note, nav, .strings, .mark) {
         opacity: 0;
         animation: show 0s 5s forwards; /* if anything goes wrong, the page still appears */
+      }
+      .intro.ready :is(h1, .role, .sign, .note, nav, .strings, .mark) {
+        animation: none;
       }
       @keyframes show {
         to {
           opacity: 1;
         }
       }
-      .sign.filling {
-        background: none;
-        box-shadow: inset 0 0 0 1.5px rgb(240 199 94 / 0.32);
-      }
-      .sign.filling::before,
-      .sign.filling::after,
-      .sign.filling b {
-        visibility: hidden;
-      }
-      .load {
+      .plan {
         position: absolute;
         inset: 0;
-        animation: run 0.42s linear infinite;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
       }
-      .load i {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 50.2%;
-        background: repeating-linear-gradient(
-          -45deg,
-          #000 var(--run) calc(var(--run) + 0.24em),
-          var(--sign) calc(var(--run) + 0.24em) calc(var(--run) + 0.48em)
-        );
+      .plan .guide {
+        stroke: var(--cream);
+        stroke-opacity: 0.2;
       }
-      .load i + i {
-        left: auto;
-        right: 0;
-        background: repeating-linear-gradient(
-          45deg,
-          #000 var(--run) calc(var(--run) + 0.24em),
-          var(--sign) calc(var(--run) + 0.24em) calc(var(--run) + 0.48em)
-        );
+      .plan .measure {
+        stroke: var(--sign);
       }
-      @keyframes run {
-        to {
-          --run: 0.48em;
-        }
+      .plan .size {
+        fill: var(--sign);
+        font: 500 13px 'Geist', system-ui, sans-serif;
+        letter-spacing: 0;
+        text-anchor: middle;
+        font-variant-numeric: tabular-nums;
+      }
+      .plan .letter {
+        fill: #000; /* covers the inner half of the line, where the font's shapes overlap */
+        stroke: var(--cream);
+        stroke-width: 2.4;
+        paint-order: stroke;
+        font-family: 'Geist', system-ui, -apple-system, sans-serif;
+        font-weight: 700;
       }
 
       nav {
         display: flex;
-        gap: 1.5rem;
-        font-size: 0.9375rem;
+        justify-content: center;
+        gap: 0.625rem;
+        margin-top: clamp(1.25rem, 3.4svh, 1.875rem);
+      }
+      nav a {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        background: rgb(244 241 234 / 0.09);
+        color: var(--cream);
+        transition:
+          background 0.25s,
+          color 0.25s,
+          transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      nav a:hover {
+        background: var(--cream);
+        color: #000;
+        transform: translateY(-3px);
+      }
+      nav a:focus-visible {
+        border-radius: 50%;
+      }
+      nav svg {
+        width: 1.0625rem;
+        height: 1.0625rem;
+        fill: currentColor;
       }
 
       /* Very short screens, like a phone on its side. */
@@ -263,7 +282,11 @@
           line-height: 1.4;
         }
         nav {
-          font-size: 0.8125rem;
+          margin-top: 0.6rem;
+        }
+        nav a {
+          width: 2.25rem;
+          height: 2.25rem;
         }
       }
       @media (max-height: 270px) {
@@ -282,13 +305,18 @@
         <span>Good things are being made here.</span>
         <span>Until then, say <a href="mailto:hello@bymartin.dev">hello@bymartin.dev</a></span>
       </p>
+      <nav aria-label="Links">
+        <a href="https://www.linkedin.com/in/martin-vasilovski-385932349/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="2.4" cy="2.6" r="1.7" /><path d="M1 5.8h2.8V15H1zM6 5.8h2.7v1.3c.5-.9 1.5-1.5 2.9-1.5 2.6 0 3.4 1.6 3.4 4.1V15h-2.8v-4.8c0-1.3-.3-2.2-1.5-2.2-1.3 0-1.9.9-1.9 2.3V15H6z" /></svg>
+        </a>
+        <a href="https://www.instagram.com/martinv.io/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="14" height="14" rx="4.2" /><circle cx="8" cy="8" r="3.2" /></g><circle cx="11.9" cy="4.1" r="0.95" /></svg>
+        </a>
+        <a href="https://github.com/martin-v32" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>
+        </a>
+      </nav>
     </main>
-
-    <nav aria-label="Links">
-      <a href="https://www.linkedin.com/in/martin-vasilovski-385932349/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.instagram.com/martinv.io/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://github.com/martin-v32" target="_blank" rel="noopener">GitHub</a>
-    </nav>
 
     <script>
       // The sign is a real object on two strings: it sways, now and then a string slips,
@@ -322,9 +350,14 @@
       let grab = [0, 0]; // where the held hole is pulled to
       let held = -1; // which hole the cursor is holding
       let at = [0, 0]; // the tip of the cursor
+      let drag = null; // the visitor's hold on the sign: { w: share of each point, to: [x, y] }
+      let stretch = [0, 0]; // how far the strings give when someone pulls
+      let roof = 0; // how high the sign may go right now
+      let emerging = false; // the opening: it comes out from under the name
 
       const layout = () => {
-        sign.style.transform = '';
+        sign.style.transform = sign.style.clipPath = '';
+        emerging = false;
         const m = main.getBoundingClientRect();
         const s = sign.getBoundingClientRect();
         const em = parseFloat(getComputedStyle(sign).fontSize);
@@ -347,7 +380,9 @@
         home = nails.map(([x]) => [x, hole]);
         long = hole - y;
         slack = [0, 0];
+        stretch = [0, 0];
         ceiling = hole - (s.top - document.querySelector('.role').getBoundingClientRect().bottom) * 0.6;
+        roof = ceiling;
         corner = [s.left - m.left, s.top - m.top];
         const deep = s.height * 0.9;
         [home[0], home[1], [home[0][0], hole + deep], [home[1][0], hole + deep]].forEach(([x, y], i) =>
@@ -357,16 +392,60 @@
         gravity = 62 * em;
         sign.style.transformOrigin = `${home[0][0] - corner[0]}px ${home[0][1] - corner[1]}px`;
       };
+      // A spot on the sign, as shares of its four points; pushing there also turns it.
+      const shares = (x, y) => {
+        const [a, b, c] = P;
+        const ux = b.x - a.x;
+        const uy = b.y - a.y;
+        const vx = c.x - a.x;
+        const vy = c.y - a.y;
+        const u = Math.max(-0.2, Math.min(1.2, ((x - a.x) * ux + (y - a.y) * uy) / (ux * ux + uy * uy)));
+        const v = Math.max(-0.2, Math.min(1.2, ((x - a.x) * vx + (y - a.y) * vy) / (vx * vx + vy * vy)));
+        return [(1 - u) * (1 - v), u * (1 - v), (1 - u) * v, u * v];
+      };
+      const spot = w => [w.reduce((t, k, i) => t + k * P[i].x, 0), w.reduce((t, k, i) => t + k * P[i].y, 0)];
+      const speed = w => [w.reduce((t, k, i) => t + k * (P[i].x - P[i].px), 0), w.reduce((t, k, i) => t + k * (P[i].y - P[i].py), 0)];
+      const nudge = (w, x, y) => {
+        const all = w.reduce((t, k) => t + k * k, 0);
+        P.forEach((p, i) => {
+          p.x += (x * w[i]) / all;
+          p.y += (y * w[i]) / all;
+        });
+      };
+      const hit = (w, x, y) => {
+        const all = w.reduce((t, k) => t + k * k, 0);
+        P.forEach((p, i) => {
+          p.px -= (x * w[i]) / all;
+          p.py -= (y * w[i]) / all;
+        });
+      };
       const step = dt => {
         if (held >= 0) grab = grab.map((v, i) => v + (at[i] - v) * 0.16); // smooth between frames
         for (const p of P) {
-          const vx = (p.x - p.px) * 0.9935;
-          const vy = (p.y - p.py) * 0.9935;
+          const keep = drag ? 0.955 : 0.9935;
+          const vx = Math.max(-9, Math.min(9, (p.x - p.px) * keep));
+          const vy = Math.max(-9, Math.min(9, (p.y - p.py) * keep));
           p.px = p.x;
           p.py = p.y;
           p.x += vx;
-          p.y += vy + gravity * dt * dt;
+          p.y += vy + gravity * (emerging ? 0.45 : 1) * dt * dt;
         }
+        // Held by the visitor: the spot under the finger is pulled after it, like on elastic.
+        let pull = [0, 0];
+        if (drag) {
+          const g = spot(drag.w);
+          const d = [drag.to[0] - g[0], drag.to[1] - g[1]];
+          const far = Math.hypot(...d);
+          const f = far > long * 2 ? (long * 2) / far : 1; // only so strong
+          nudge(drag.w, d[0] * f * 0.05, d[1] * f * 0.05);
+          const side = drag.w[1] + drag.w[3]; // 0 is the left end, 1 the right
+          pull = [far * (1.1 - side), far * (0.1 + side)].map(v => Math.min(long * 0.5, v * 0.28));
+          drag.far = far;
+        }
+        stretch = stretch.map((v, i) => v + (pull[i] - v) * (drag ? 0.05 : 0.09));
+        // In someone's hands it may go up to the name; afterwards it stays below the line above it.
+        if (drag) roof = nails[0][1] + 6;
+        else if (roof < ceiling) roof = Math.min(ceiling, Math.max(roof, Math.min(P[0].y, P[1].y, roof + 0.6)));
         for (let k = 0; k < 14; k++) {
           for (const [a, b, d] of links) {
             const dx = b.x - a.x;
@@ -380,7 +459,7 @@
           nails.forEach(([x, y], i) => {
             const p = P[i];
             const d = Math.hypot(p.x - x, p.y - y);
-            const max = long + slack[i];
+            const max = long + slack[i] + stretch[i];
             if (d > max) {
               p.x = x + ((p.x - x) * max) / d;
               p.y = y + ((p.y - y) * max) / d;
@@ -388,18 +467,25 @@
           });
           if (held >= 0) [P[held].x, P[held].y] = grab;
           // It never swings up over the line above it.
-          for (let i = 0; i < 2; i++) P[i].y = Math.max(P[i].y, ceiling);
+          for (let i = 0; i < 2; i++) P[i].y = Math.max(P[i].y, roof);
         }
       };
       const draw = () => {
         const a = Math.atan2(P[1].y - P[0].y, P[1].x - P[0].x) - Math.atan2(home[1][1] - home[0][1], home[1][0] - home[0][0]);
         sign.style.transform = `translate(${P[0].x - home[0][0]}px, ${P[0].y - home[0][1]}px) rotate(${a}rad)`;
+        if (emerging) {
+          const hidden = nails[0][1] + 3 - (Math.min(P[0].y, P[1].y) - home[0][1] + corner[1]);
+          sign.style.clipPath = hidden > 0 ? `inset(${hidden}px 0 0 0)` : '';
+          emerging = hidden > 0;
+        }
         nails.forEach(([x, y], i) => {
           const p = P[i];
-          const max = long + slack[i];
+          const max = long + slack[i] + stretch[i];
           const loose = Math.sqrt(Math.max(0, max * max - (p.x - x) ** 2 - (p.y - y) ** 2));
-          const bow = loose * 0.75 * (i ? 1 : -1);
-          ropes[i].setAttribute('d', `M${x} ${y} Q${(x + p.x) / 2 + bow} ${(y + p.y) / 2 + loose * 0.2} ${p.x} ${p.y}`);
+          const bow = emerging ? 0 : loose * 0.75 * (i ? 1 : -1);
+          ropes[i].setAttribute('d', `M${x} ${y} Q${(x + p.x) / 2 + bow} ${(y + p.y) / 2 + Math.abs(bow) * 0.27} ${p.x} ${p.y}`);
+          // Still behind the name: nothing to see yet.
+          ropes[i].style.visibility = knots[i].style.visibility = p.y > y + 2 ? '' : 'hidden';
           knots[i].setAttribute('cx', p.x);
           knots[i].setAttribute('cy', p.y);
         });
@@ -412,7 +498,8 @@
         mark.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
       };
       // Along a slight curve, longer for longer distances; the target may be moving.
-      const reach = (to, time = 1, bend = rand(0.08, 0.18) * coin()) =>
+      // It stops when the visitor takes the sign, unless told to go on. Answers whether it arrived.
+      const reach = (to, time = 1, polite = true, bend = rand(0.08, 0.18) * coin()) =>
         new Promise(done => {
           const from = at;
           const [x, y] = to();
@@ -421,6 +508,7 @@
           let t = 0;
           let last;
           const tick = now => {
+            if (drag && polite) return done(false);
             t = Math.min(1, t + Math.min(34, now - (last ?? now)) / total);
             last = now;
             const u = t ** 0.86;
@@ -429,7 +517,7 @@
             const d = [b[0] - from[0], b[1] - from[1]];
             const via = [from[0] + d[0] / 2 - d[1] * bend * 2, from[1] + d[1] / 2 + d[0] * bend * 2];
             point([0, 1].map(i => (1 - s) ** 2 * from[i] + 2 * s * (1 - s) * via[i] + s * s * b[i]));
-            t < 1 ? requestAnimationFrame(tick) : done();
+            t < 1 ? requestAnimationFrame(tick) : done(true);
           };
           requestAnimationFrame(tick);
         });
@@ -456,112 +544,298 @@
         home[1][1] + long * rand(1.15, 1.5)
       ];
 
+      // The tab joins in: the spark goes out while the sign hangs crooked, and it keeps building while you are away.
+      const icon = document.getElementById('icon');
+      new Image().src = '/cursor-icon-off.svg';
+      const tabIcon = tilted => (icon.href = tilted ? '/cursor-icon-off.svg' : '/cursor-icon.svg');
+      const tabTitle = document.title;
+      document.addEventListener('visibilitychange', () => {
+        document.title = document.hidden ? 'Still building… · Martin Vasilovski' : tabTitle;
+      });
+
+      const slip = async (i, far = slipBy()) => {
+        await loosen(i, far, 130);
+        tabIcon(true);
+      };
+      // Take that side, lift it a touch too high, tie it, let go.
+      const fix = async i => {
+        if (!(await reach(() => [P[i].x, P[i].y]))) return;
+        press();
+        await wait(70);
+        if (drag) return;
+        grab = [P[i].x, P[i].y];
+        held = i;
+        const there = await reach(() => [home[i][0], home[i][1] - long * 0.1], 1.15);
+        if (!there) return (held = -1);
+        await loosen(i, 0, 90);
+        await wait(60);
+        held = -1;
+        if (slack.every(v => v < 1)) tabIcon(false);
+        push(rand(0.25, 0.4) * (i ? -1 : 1)); // it sways a little when let go
+        press();
+        twinkle();
+        await wait(120);
+      };
+      let left = 0; // when the visitor last let go
       const work = async () => {
-        let i = 1;
+        let next = 0;
+        let resting = true;
         for (;;) {
-          // A string slips, sometimes in two goes.
-          const far = slipBy();
-          if (Math.random() < 0.4) {
-            await loosen(i, far * 0.35, 90);
-            await wait(rand(260, 420));
-          }
-          await loosen(i, far, 130);
-          await wait(rand(320, 520));
-          // Take that side, lift it a touch too high, tie it, let go.
-          await reach(() => [P[i].x, P[i].y]);
-          press();
-          await wait(70);
-          grab = [P[i].x, P[i].y];
-          held = i;
-          await reach(() => [home[i][0], home[i][1] - long * 0.1], 1.15);
-          await loosen(i, 0, 90);
-          await wait(60);
-          held = -1;
-          push(rand(0.25, 0.4) * (i ? -1 : 1)); // it sways a little when let go
-          press();
-          twinkle();
-          const spot = rest();
-          await wait(120);
-          await reach(() => spot);
-          await wait(rand(1300, 2200));
-          i = Math.random() < 0.65 ? 1 : 0;
+          const now = performance.now();
+          if (drag) {
+            // Someone has the sign: step back and wait.
+            if (!resting) {
+              const spot = rest();
+              await reach(() => spot, 1, false);
+              resting = true;
+            }
+            await wait(60);
+          } else if (now - left < 700) {
+            await wait(60);
+          } else if (slack[0] > 1 || slack[1] > 1) {
+            resting = false;
+            const loose = [0, 1].filter(i => slack[i] > 1);
+            await fix(loose.sort((a, b) => Math.hypot(P[a].x - at[0], P[a].y - at[1]) - Math.hypot(P[b].x - at[0], P[b].y - at[1]))[0]);
+            next = performance.now() + rand(1700, 2700);
+          } else if (!resting) {
+            const spot = rest();
+            resting = await reach(() => spot);
+          } else if (now > Math.max(next, left + 2500)) {
+            // A string slips, sometimes in two goes.
+            const i = Math.random() < 0.65 ? 1 : 0;
+            const far = slipBy();
+            if (Math.random() < 0.4) {
+              await loosen(i, far * 0.35, 90);
+              await wait(rand(260, 420));
+            }
+            if (!drag) await slip(i, far);
+            await wait(rand(320, 520));
+          } else await wait(60);
         }
       };
 
       const opening = async () => {
         const OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+        const INOUT = 'cubic-bezier(0.65, 0, 0.35, 1)';
         const appear = (el, y, delay = 0) =>
           el.animate(
             [{ opacity: 0, translate: `0 ${y}px` }, { opacity: 1, translate: '0 0' }],
             { duration: 620, delay, easing: OUT, fill: 'backwards' }
           );
-        sign.insertAdjacentHTML('beforeend', '<span class="load" aria-hidden="true"><i></i><i></i></span>');
-        const load = sign.querySelector('.load');
-        sign.classList.add('filling');
-        sign.style.cssText += 'opacity: 1; animation: none';
-        sign.animate({ opacity: [0, 1] }, { duration: 160 });
-        // It fills unevenly, the way real loading does.
-        await load.animate(
-          [0, 34, 46, 82, 100].map((v, i) => ({
-            clipPath: `inset(0 ${100 - v}% 0 0)`,
-            offset: [0, 0.3, 0.5, 0.78, 1][i],
-            easing: 'cubic-bezier(0.5, 0, 0.3, 1)'
-          })),
-          { duration: 1150 }
-        ).finished;
-        // Full: the stripes slide apart and the bar is the sign.
-        sign.classList.remove('filling');
-        sign.animate({ scale: [1, 1.045, 1] }, { duration: 420, easing: OUT });
-        const halves = [...load.children].map(i =>
-          i.animate({ width: ['50.2%', '1.1em'] }, { duration: 520, easing: 'cubic-bezier(0.7, 0, 0.15, 1)', fill: 'forwards' })
+        const draw1 = (el, delay, duration) =>
+          el.animate({ strokeDashoffset: [1, 0] }, { delay, duration, easing: INOUT, fill: 'both' });
+
+        // Where the name really stands.
+        const W = innerWidth;
+        const H = innerHeight;
+        const font = getComputedStyle(title);
+        const em = parseFloat(font.fontSize);
+        const probe = document.createElement('span');
+        probe.style.display = 'inline-block';
+        title.append(probe);
+        const base = probe.getBoundingClientRect().bottom;
+        probe.remove();
+        title.normalize();
+        const text = title.firstChild;
+        const boxes = [...text.data].map((c, i) => {
+          const range = document.createRange();
+          range.setStart(text, i);
+          range.setEnd(text, i + 1);
+          return { c, x: range.getBoundingClientRect().left };
+        });
+        const pen = document.createElement('canvas').getContext('2d');
+        pen.font = `700 100px ${font.fontFamily}`;
+        const cap = (pen.measureText('M').actualBoundingBoxAscent / 100) * em;
+        const low = (pen.measureText('x').actualBoundingBoxAscent / 100) * em;
+        const end = boxes.at(-1);
+        const ink = pen.measureText('i');
+        const x0 = boxes[0].x - (pen.measureText('M').actualBoundingBoxLeft / 100) * em;
+        const x1 = end.x + (ink.actualBoundingBoxRight / 100) * em;
+
+        // 1. The drawing: guide lines, a measure, and the name in outline.
+        const line = (a, b, c, d, kind) => `<line class="${kind}" pathLength="1" stroke-dasharray="1 1" x1="${a}" y1="${b}" x2="${c}" y2="${d}" />`;
+        const my = Math.round(base - cap - Math.max(16, em * 0.34)) + 0.5;
+        const px = v => Math.round(v) + 0.5;
+        document.body.insertAdjacentHTML(
+          'beforeend',
+          `<svg class="plan" aria-hidden="true">
+            ${line(0, px(base), W, px(base), 'guide')}
+            ${line(W, px(base - cap), 0, px(base - cap), 'guide')}
+            ${line(0, px(base - low), W, px(base - low), 'guide')}
+            ${line(px(x0), 0, px(x0), H, 'guide')}
+            ${line(px(x1), H, px(x1), 0, 'guide')}
+            <g class="rule">
+              <line class="measure" x1="${x0}" x2="${x0}" y1="${my}" y2="${my}" />
+              <line class="measure" x1="${px(x0)}" x2="${px(x0)}" y1="${my - 5}" y2="${my + 5}" />
+              <line class="measure" x1="${x0}" x2="${x0}" y1="${my - 5}" y2="${my + 5}" />
+              <text class="size" y="${my - 11}"></text>
+            </g>
+            ${boxes.map(b => (b.c === ' ' ? '' : `<text class="letter" x="${b.x}" y="${base}" font-size="${em}">${b.c}</text>`)).join('')}
+          </svg>`
         );
-        await wait(260);
-        // Then everything else arrives around it.
+        const plan = document.querySelector('.plan');
+        const guides = [...plan.querySelectorAll('.guide')];
+        const outline = [...plan.querySelectorAll('.letter')];
+        const [rule, , tick] = plan.querySelectorAll('.measure');
+        const size = plan.querySelector('.size');
+        guides.forEach((g, i) => draw1(g, i * 70, 620));
+        const L = em * 4.6; // longer than the outline of any letter
+        outline.forEach((l, i) => {
+          l.style.strokeDasharray = `${L} ${L}`;
+          l.animate({ strokeDashoffset: [L, 0] }, { delay: 260 + i * 38, duration: 900, easing: INOUT, fill: 'both' });
+        });
+        await new Promise(done => {
+          let t = 0;
+          let last;
+          const step = now => {
+            t = Math.min(1, t + Math.min(34, now - (last ?? now)) / 1500);
+            last = now;
+            const u = Math.max(0, (t - 0.12) / 0.88);
+            const v = u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;
+            const x = x0 + (x1 - x0) * v;
+            rule.setAttribute('x2', x);
+            tick.setAttribute('x1', x);
+            tick.setAttribute('x2', x);
+            size.setAttribute('x', (x0 + x) / 2);
+            size.textContent = v > 0.06 ? Math.round(x - x0) + ' px' : '';
+            t < 1 ? requestAnimationFrame(step) : done();
+          };
+          requestAnimationFrame(step);
+        });
+
+        // 2. The building: the letters become solid, the drawing goes away.
+        const solid = outline.map((l, i) =>
+          l.animate({ fill: ['#000', '#f4f1ea'], strokeWidth: [2.4, 0] }, { delay: i * 16, duration: 220, easing: 'ease-out', fill: 'both' })
+        );
+        guides.forEach((g, i) =>
+          g.animate({ strokeDashoffset: [0, -1] }, { delay: 120 + i * 40, duration: 520, easing: INOUT, fill: 'both' })
+        );
+        plan.querySelector('.rule').animate({ opacity: [1, 0] }, { delay: 160, duration: 240, fill: 'both' });
+        await solid.at(-1).finished;
+
+        // 3. The sign drops out from under the name and the strings catch it.
+        const up = home[0][1] - nails[0][1] + sign.offsetHeight;
+        P.forEach(p => ((p.y -= up), (p.py = p.y)));
+        roof = -Infinity;
+        emerging = true;
+        draw();
+        mark.style.visibility = 'hidden';
         document.documentElement.classList.remove('intro');
-        sign.style.opacity = sign.style.animation = '';
-        appear(title, -14);
-        appear(document.querySelector('.role'), -8, 70);
-        appear(document.querySelector('.note'), 10, 200);
-        appear(document.querySelector('nav'), 0, 320);
-        appear(mark, 0, 620);
-        const tie = { duration: 340, delay: 330, easing: 'cubic-bezier(0.5, 0, 0.3, 1)', fill: 'backwards' };
-        ropes.forEach(p => p.animate({ strokeDasharray: ['0 2', '1 2'] }, tie));
-        knots.forEach(k => k.animate({ opacity: [0, 1] }, { duration: 80, delay: 640, fill: 'backwards' }));
-        await halves[0].finished;
-        load.remove();
+        outline.forEach(l => l.remove());
+        run();
+        P.forEach((p, i) => (p.px -= i % 2 ? 0.25 : 0.1)); // never perfectly straight
+        appear(document.querySelector('.role'), -6, 260);
+        appear(document.querySelector('.note'), 10, 340);
+        appear(document.querySelector('nav'), 0, 460);
         await wait(620);
+        plan.remove();
+        point(rest());
+        mark.style.visibility = '';
+        mark.animate({ opacity: [0, 1] }, { duration: 400 });
+      };
+
+      /* ---------- the visitor: hold it, throw it, pull it, or just brush past ---------- */
+      const play = () => {
+        const here = e => {
+          const m = main.getBoundingClientRect();
+          return [e.clientX - m.left, e.clientY - m.top];
+        };
+        let last = null; // the previous position of the mouse over the sign
+        let down = null;
+        sign.addEventListener('pointerdown', e => {
+          if (drag || e.button) return;
+          e.preventDefault();
+          sign.setPointerCapture(e.pointerId);
+          const p = here(e);
+          held = -1;
+          drag = { w: shares(...p), to: p, far: 0, id: e.pointerId, hard: 0 };
+          down = { p, t: e.timeStamp };
+          sign.classList.add('taken');
+        });
+        sign.addEventListener('pointermove', e => {
+          const p = here(e);
+          if (drag) {
+            if (e.pointerId === drag.id) drag.to = p;
+            return;
+          }
+          if (e.pointerType !== 'mouse') return;
+          // Brushing past: it is carried along by the real speed of the mouse, at the spot it touches.
+          const dt = last ? e.timeStamp - last.t : 0;
+          if (dt > 0 && dt < 80) {
+            const w = shares(...p);
+            const v = speed(w);
+            const want = [0, 1].map(i => Math.max(-5, Math.min(5, ((p[i] - last.p[i]) / dt) * (1000 / 240))));
+            hit(w, (want[0] - v[0]) * 0.045, (want[1] - v[1]) * 0.03);
+          }
+          last = { p, t: e.timeStamp };
+        });
+        sign.addEventListener('pointerleave', () => (last = null));
+        const letGo = e => {
+          if (!drag || e.pointerId !== drag.id) return;
+          const { w } = drag;
+          const tap = e.timeStamp - down.t < 250 && Math.hypot(drag.to[0] - down.p[0], drag.to[1] - down.p[1]) < 6;
+          drag = null;
+          last = null;
+          left = performance.now();
+          sign.classList.remove('taken');
+          if (tap) hit(w, (0.5 - w[1] - w[3]) * 3 || 0.8, -2.4); // a tap knocks it
+        };
+        sign.addEventListener('pointerup', letGo);
+        sign.addEventListener('pointercancel', letGo);
+        // Pull hard for a moment and the string on that side slips. The cursor will have to fix it.
+        setInterval(() => {
+          if (!drag) return;
+          drag.hard = drag.far > long * 1.5 ? drag.hard + 1 : 0;
+          const i = drag.w[1] + drag.w[3] > 0.5 ? 1 : 0;
+          if (drag.hard === 4 && slack[i] < 1) slip(i);
+        }, 60);
+      };
+
+      // Without motion: one picture, the cursor holding the side that slipped.
+      const picture = () => {
+        slack[1] = (home[1][0] - home[0][0]) * 0.11;
+        for (let k = 0; k < 240 * 12; k++) step(1 / 240);
+        draw();
+        point([P[1].x, P[1].y]);
+      };
+
+      let running = false;
+      const run = () => {
+        if (running) return;
+        running = true;
+        let last;
+        let left4 = 0;
+        const loop = now => {
+          left4 += Math.min(0.05, (now - (last ?? now)) / 1000);
+          last = now;
+          for (; left4 > 1 / 240; left4 -= 1 / 240) step(1 / 240);
+          draw();
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
       };
 
       const begin = async () => {
         layout();
         was = size();
-        if (still) {
-          slack[1] = (home[1][0] - home[0][0]) * 0.11;
-          for (let k = 0; k < 240 * 12; k++) step(1 / 240);
-          draw();
-          point([P[1].x, P[1].y]);
-          return;
-        }
+        if (still) return picture();
         point(rest());
         draw();
-        await opening();
-        let last;
-        let rest4 = 0;
-        const loop = now => {
-          rest4 += Math.min(0.05, (now - (last ?? now)) / 1000);
-          last = now;
-          for (; rest4 > 1 / 240; rest4 -= 1 / 240) step(1 / 240);
-          draw();
-          requestAnimationFrame(loop);
-        };
-        requestAnimationFrame(loop);
-        sign.addEventListener('pointermove', e => {
-          if (held < 0) push(Math.max(-1.2, Math.min(1.2, e.movementX * 0.05)));
-        });
-        sign.addEventListener('pointerdown', e => {
-          const r = sign.getBoundingClientRect();
-          push(e.clientX < r.left + r.width / 2 ? 1.6 : -1.6, -0.5);
-        });
+        const root = document.documentElement;
+        root.classList.add('ready');
+        // Opened in a background tab: wait until someone is looking.
+        while (document.hidden) await new Promise(r => document.addEventListener('visibilitychange', r, { once: true }));
+        try {
+          await opening();
+        } catch (e) {
+          root.classList.remove('intro');
+          document.querySelector('.plan')?.remove();
+          mark.style.visibility = '';
+          console.error(e);
+        }
+        run();
+        play();
+        await wait(900);
         work();
       };
       // Hang the sign again only when the sizes really changed, not when a phone's toolbar hides.
@@ -571,6 +845,7 @@
         if (!nails || size() === was) return;
         was = size();
         layout();
+        if (still) return picture();
         draw();
         if (held < 0) point(rest());
       });
