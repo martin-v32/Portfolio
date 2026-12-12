@@ -1,15 +1,18 @@
 // Receives the letter from the page and emails it, through Resend.
-// Set in Vercel, never here: RESEND_API_KEY (the secret key) and CONTACT_TO (the inbox that gets the letters).
+// Set in Vercel, never here: RESEND_API_KEY, the secret key.
 import { createHash } from 'node:crypto';
 
-const FROM = 'bymartin.dev <hello@bymartin.dev>';
+const TO = 'hello@bymartin.dev'; // Cloudflare passes it on to the private inbox
+// Mail may only be sent from our own domain; a visitor's address here would be a forgery, and refused.
+// So the visitor's name is shown, and their address is the one that gets the reply.
+const from = who => `"${who.replace(/["\\<>]/g, '')} via bymartin.dev" <form@bymartin.dev>`;
 const answer = (status, body) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 const line = (v, max) => (typeof v === 'string' ? v.replace(/[\s\p{Cc}]+/gu, ' ').trim().slice(0, max) : '');
 
 export async function POST(request) {
-  const { RESEND_API_KEY, CONTACT_TO } = process.env;
-  if (!RESEND_API_KEY || !CONTACT_TO) {
-    console.error('RESEND_API_KEY or CONTACT_TO is missing');
+  const { RESEND_API_KEY } = process.env;
+  if (!RESEND_API_KEY) {
+    console.error('RESEND_API_KEY is missing');
     return answer(500, { error: 'not set up' });
   }
 
@@ -39,8 +42,8 @@ export async function POST(request) {
 
   const who = [name, company].filter(Boolean).join(' at ');
   const letter = {
-    from: FROM,
-    to: [CONTACT_TO],
+    from: from(who),
+    to: [TO],
     reply_to: email,
     subject: `Hi Martin, from ${who}`,
     text: `${message}\n\n--\n${who}\n${email}\nSent from bymartin.dev`
