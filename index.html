@@ -10,14 +10,20 @@
     />
     <meta name="author" content="Martin Vasilovski" />
     <meta name="theme-color" content="#000000" />
-    <meta property="og:title" content="Martin Vasilovski" />
-    <meta property="og:description" content="Good things are being made here. My new site is under construction." />
+    <meta property="og:title" content="Martin Vasilovski · Designer &amp; developer" />
+    <meta property="og:description" content="Good things are being made here." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bymartin.dev/" />
-    <link rel="icon" href="/favicon.ico?15" sizes="48x48" />
-    <link rel="icon" href="/cursor-icon.png?15" type="image/png" sizes="96x96" />
-    <link rel="icon" href="/cursor-icon.svg?15" type="image/svg+xml" sizes="any" id="icon" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?15" />
+    <meta property="og:image" content="https://bymartin.dev/preview.png?1" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hello. A cursor lifts the corner of a black page, and light shows behind it." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico?16" sizes="48x48" />
+    <link rel="icon" href="/cursor-icon.png?16" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/cursor-icon.svg?16" type="image/svg+xml" sizes="any" id="icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?16" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;700&display=swap" rel="stylesheet" />
@@ -714,12 +720,12 @@
           <div class="names">
             <div class="field" id="for-company" hidden>
               <label for="company">Company name</label>
-              <input id="company" autocomplete="organization" maxlength="80" aria-describedby="company-wrong" />
+              <input id="company" autocomplete="organization" autocapitalize="words" maxlength="80" aria-describedby="company-wrong" />
               <p class="wrong" id="company-wrong"></p>
             </div>
             <div class="field">
               <label for="name">Your name <small id="optional" hidden>(optional)</small></label>
-              <input id="name" autocomplete="name" maxlength="80" aria-describedby="name-wrong" />
+              <input id="name" autocomplete="name" autocapitalize="words" maxlength="80" aria-describedby="name-wrong" />
               <p class="wrong" id="name-wrong"></p>
             </div>
           </div>
@@ -968,8 +974,8 @@
 
       // The tab joins in: the little sign tips the other way while the big one hangs crooked, and it keeps building while you are away.
       const icon = document.getElementById('icon');
-      new Image().src = '/cursor-icon-off.svg?15';
-      const tabIcon = tilted => (icon.href = tilted ? '/cursor-icon-off.svg?15' : '/cursor-icon.svg?15');
+      new Image().src = '/cursor-icon-off.svg?16';
+      const tabIcon = tilted => (icon.href = tilted ? '/cursor-icon-off.svg?16' : '/cursor-icon.svg?16');
       const tabTitle = document.title;
       document.addEventListener('visibilitychange', () => {
         document.title = document.hidden ? 'Still building… · Martin Vasilovski' : tabTitle;
@@ -1458,6 +1464,24 @@
         form.querySelectorAll('[name=who]').forEach(r => r.addEventListener('change', who));
         who(); // the browser may remember the last choice
         form.querySelectorAll('.field :is(input, textarea)').forEach(f => f.addEventListener('input', () => wrong(f.id)));
+
+        // Names and messages start with a capital; in a person's name every word does.
+        // Going back to change a later letter is respected, for names like "Ana de Souza".
+        ['name', 'company', 'message'].forEach(id => {
+          const f = $(id);
+          const capital = e => {
+            if (e.isComposing) return;
+            const caret = f.selectionStart;
+            const up = c => (c.toLocaleUpperCase().length === c.length ? c.toLocaleUpperCase() : c);
+            let text = f.value.replace(/^(\s*)(\p{Ll})/u, (_, gap, c) => gap + up(c));
+            if (id === 'name' && caret === text.length) text = text.replace(/([\s-])(\p{Ll})$/u, (_, gap, c) => gap + up(c));
+            if (text === f.value) return;
+            f.value = text;
+            f.setSelectionRange(caret, caret);
+          };
+          f.addEventListener('input', capital);
+          f.addEventListener('compositionend', capital);
+        });
 
         // Other ways, under the button
         const own = text => {
