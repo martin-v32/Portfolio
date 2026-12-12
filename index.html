@@ -20,10 +20,10 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Hello. A cursor lifts the corner of a black page, and light shows behind it." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.ico?16" sizes="48x48" />
-    <link rel="icon" href="/cursor-icon.png?16" type="image/png" sizes="96x96" />
-    <link rel="icon" href="/cursor-icon.svg?16" type="image/svg+xml" sizes="any" id="icon" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?16" />
+    <link rel="icon" href="/favicon.ico?17" sizes="48x48" />
+    <link rel="icon" href="/cursor-icon.png?17" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/cursor-icon.svg?17" type="image/svg+xml" sizes="any" id="icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?17" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;700&display=swap" rel="stylesheet" />
@@ -974,8 +974,8 @@
 
       // The tab joins in: the little sign tips the other way while the big one hangs crooked, and it keeps building while you are away.
       const icon = document.getElementById('icon');
-      new Image().src = '/cursor-icon-off.svg?16';
-      const tabIcon = tilted => (icon.href = tilted ? '/cursor-icon-off.svg?16' : '/cursor-icon.svg?16');
+      new Image().src = '/cursor-icon-off.svg?17';
+      const tabIcon = tilted => (icon.href = tilted ? '/cursor-icon-off.svg?17' : '/cursor-icon.svg?17');
       const tabTitle = document.title;
       document.addEventListener('visibilitychange', () => {
         document.title = document.hidden ? 'Still building… · Martin Vasilovski' : tabTitle;
